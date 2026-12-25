@@ -1,2 +1,4 @@
 import Hero from "@/components/Hero";
-export default function Home() { return <Hero />; }
+import Featured from "@/components/Featured";
+import HomeSections from "@/components/HomeSections";
+export default function Home() { return (<><Hero /><Featured /><HomeSections /></>); }

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import UserMenu from "./UserMenu";
 
 const links = [["Home", "/"], ["Catering Services", "/packages"], ["About Us", "/about"], ["Contact", "/contact"]];
 
@@ -15,7 +16,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           <Link href="/" className="text-lg font-semibold">CaterPro</Link>
           <div className="hidden gap-7 md:flex">{items}</div>
-          <div className="hidden gap-2 md:flex">
+          <UserMenu /><div className="hidden">
             <Link href="/login" className="btn btn-ghost btn-sm rounded-full">Login</Link>
             <Link href="/register" className="btn btn-primary btn-sm rounded-full">Register</Link>
           </div>
@@ -24,11 +25,12 @@ export default function Navbar() {
         {open && (
           <div className="flex flex-col gap-4 pt-4 md:hidden">
             {items}
-            <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-            <Link href="/register" onClick={() => setOpen(false)}>Register</Link>
+            
+            
           </div>
         )}
       </nav>
     </header>
   );
 }
+

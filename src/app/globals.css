@@ -8,3 +8,8 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 .glass { background: rgb(255 255 255 / 0.65); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgb(255 255 255 / 0.7); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); }
 .shell { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+.notch { position: relative; background: #000; color: #fff; border-radius: 0 0 1.5rem 1.5rem; }
+.notch::before, .notch::after { content: ""; position: absolute; top: 0; width: 24px; height: 24px; }
+.notch::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 24px, #000 24.5px); }
+.notch::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 24px, #000 24.5px); }

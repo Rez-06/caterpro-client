@@ -1,24 +1,21 @@
-import { Inter } from "next/font/google";
-import "./globals.css";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "react-hot-toast";
-import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-export const metadata = { title: "CaterPro", description: "Book catering for your events" };
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["600"], variable: "--font-cormorant" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+export const metadata = { title: "CaterPro", description: "Banquet and event catering" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" className={inter.variable}>
-      <body>
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+    <html lang="en" data-theme="royal" className={`${serif.variable} ${sans.variable}`}>
+      <body className="font-sans">
+        <Motion><Navbar /><main className="min-h-screen">{children}</main><Footer /></Motion>
         <Toaster />
       </body>
     </html>
   );
 }
-
-
-

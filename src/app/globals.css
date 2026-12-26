@@ -1,15 +1,10 @@
 @import "tailwindcss";
-@plugin "daisyui" { themes: light --default; }
-
-[data-theme="light"] { --color-primary: #9f1d35; --color-primary-content: #ffffff; }
-html { scroll-behavior: smooth; }
-body { background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif; }
-h1, h2, h3 { letter-spacing: -0.025em; }
-.glass { background: rgb(255 255 255 / 0.65); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgb(255 255 255 / 0.7); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); }
-.shell { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-
-.notch { position: relative; background: #000; color: #fff; border-radius: 0 0 1.5rem 1.5rem; }
-.notch::before, .notch::after { content: ""; position: absolute; top: 0; width: 24px; height: 24px; }
-.notch::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 24px, #000 24.5px); }
-.notch::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 24px, #000 24.5px); }
+@plugin "daisyui" { themes: false; }
+@plugin "daisyui/theme" {
+  name: "royal"; default: true; color-scheme: light;
+  --color-base-100: #F6F1E7; --color-base-200: #EFE8DA; --color-base-300: #DDD3BF; --color-base-content: #181412;
+  --color-primary: #4A0E1C; --color-primary-content: #F6F1E7; --color-accent: #B8924A; --color-accent-content: #181412;
+  --radius-selector: 2px; --radius-field: 2px; --radius-box: 2px; --depth: 0; --noise: 0;
+}
+@theme inline { --font-sans: var(--font-jakarta); --font-display: var(--font-cormorant); --color-muted: #5C534C; }
+h1, h2 { font-family: var(--font-cormorant); font-weight: 600; letter-spacing: -0.02em; }

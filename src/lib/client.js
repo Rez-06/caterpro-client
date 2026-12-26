@@ -6,12 +6,13 @@ export const authClient = createAuthClient({
 });
 
 export async function api(path, options = {}) {
-  const { data } = await authClient.token();
+  const token = await Promise.race([authClient.token().then((r) => r.data?.token).catch(() => null), new Promise((done) => setTimeout(done, 4000))]);
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api${path}`, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...(data?.token && { Authorization: `Bearer ${data.token}` }) },
+    ...options, signal: AbortSignal.timeout(15000),
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) },
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.message || "Request failed");
   return body;
 }
+

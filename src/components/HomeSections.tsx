@@ -7,7 +7,7 @@ import Button from "./ui/Button";
 
 const steps = [["Choose", "Compare menus and prices."], ["Request", "Send date, venue and guest count."], ["Confirm", "The manager accepts your booking."], ["Celebrate", "Pay once the event is complete."]];
 const reasons = [["Authorized partners", "Only an admin can grant manager access."], ["Clear pricing", "The server multiplies the listed price by your guest count."], ["A fixed record", "Each booking keeps its menu and price."], ["Protected payment", "Checkout opens only after the event is completed."]];
-const fade = { initial: { opacity: 0, y: 8 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: "some" as const } };
+const fade = { initial: { y: 8 }, whileInView: { y: 0 }, viewport: { once: true, amount: "some" as const } };
 
 export default function HomeSections() {
   const [reviews, setReviews] = useState<any[]>([]);
@@ -35,3 +35,4 @@ export default function HomeSections() {
     </div>
   );
 }
+

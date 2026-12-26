@@ -1,29 +1,16 @@
 import Link from "next/link";
+import Button from "./ui/Button";
+
+const cols = [["Regions", [["Dhaka", "/packages"]]], ["Partners", [["Partner onboarding", "/contact"]]], ["Company", [["About Us", "/about"], ["Services", "/packages"], ["Contact", "/contact"]]], ["Legal", [["Terms", "/terms"], ["Privacy", "/privacy"]]]];
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-neutral-300 py-12 text-sm text-neutral-600">
-      <div className="shell grid gap-8 md:grid-cols-3">
-        <div>
-          <p className="text-lg font-semibold text-neutral-900">CaterPro</p>
-          <p className="mt-2">Catering packages and event booking in one place.</p>
-          <p className="mt-4">hello@caterpro.example</p>
-          <a href="https://x.com" aria-label="X" className="mt-3 inline-block"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.967 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/packages">Services</Link>
-          <Link href="/about">About Us</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div>
-          <p className="text-neutral-900">Get our newsletter</p>
-          <div className="mt-3 flex gap-2">
-            <input type="email" placeholder="Email address" aria-label="Email address" className="input input-sm rounded-full" />
-            <button type="button" className="btn btn-primary btn-sm rounded-full">Subscribe</button>
-          </div>
-        </div>
+    <footer className="border-t border-accent bg-primary text-base-100">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 text-sm md:grid-cols-4">
+        {cols.map(([t, l]) => <div key={t} className="flex flex-col gap-2"><p className="text-accent">{t}</p>{l.map(([n, h]) => <Link key={n} href={h}>{n}</Link>)}</div>)}
+        <div className="flex gap-3 md:col-span-4"><input type="email" aria-label="Email for newsletter" placeholder="Email for our newsletter" className="h-11 w-full max-w-xs border border-base-100/40 bg-transparent px-3" /><Button dark>Subscribe</Button></div>
+        <p className="md:col-span-4">CaterPro &middot; hello@caterpro.example &middot; <a href="https://x.com">X</a> &middot; &copy; 2026</p>
       </div>
-      <p className="shell mt-10">&copy; 2026 CaterPro</p>
     </footer>
   );
 }

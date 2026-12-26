@@ -1,33 +1,34 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import UserMenu from "./UserMenu";
+import { authClient } from "@/lib/client";
+import Button from "./ui/Button";
 
 const links = [["Home", "/"], ["Catering Services", "/packages"], ["About Us", "/about"], ["Contact", "/contact"]];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const items = links.map(([label, href]) => (
-    <Link key={href} href={href} onClick={() => setOpen(false)} className="text-sm text-neutral-300 transition-colors hover:text-white">{label}</Link>
-  ));
+  const { data, isPending } = authClient.useSession();
+  const items = links.map(([l, h]) => <Link key={h} href={h} onClick={() => setOpen(false)} className="text-sm hover:text-primary">{l}</Link>);
+  const logout = async () => { await authClient.signOut(); window.location.assign("/"); };
+  const account = isPending ? null : data ? (
+    <details className="dropdown dropdown-end">
+      <summary className="cursor-pointer list-none" aria-label="Account menu">
+        {data.user.image ? <img src={data.user.image} alt="" className="h-9 w-9 object-cover" /> : <span className="grid h-9 w-9 place-items-center border border-accent font-display text-xl">{data.user.name[0]}</span>}
+      </summary>
+      <div className="dropdown-content mt-3 flex w-40 flex-col gap-3 border border-base-300 bg-base-100 p-4 text-sm">
+        <Link href="/dashboard">Dashboard</Link><button className="text-left" onClick={logout}>Logout</button>
+      </div>
+    </details>
+  ) : (<><Link href="/login" className="text-sm">Login</Link><Button href="/register">Register</Button></>);
   return (
-    <header className="sticky top-0 z-50 h-16">
-      <nav className="notch mx-auto w-[calc(100%-3.5rem)] px-4 py-3 md:w-fit">
-        <div className="flex items-center justify-between gap-12">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M10.5 7h3" /></svg>
-            </span>
-            CaterPro
-          </Link>
-          <div className="hidden gap-7 md:flex">{items}</div>
-          <div className="flex items-center gap-1">
-            <UserMenu />
-            <button className="btn btn-ghost btn-sm md:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
-          </div>
-        </div>
-        {open && <div className="flex flex-col gap-4 pt-4 md:hidden">{items}</div>}
-      </nav>
+    <header className="sticky top-0 z-50 border-b border-accent/40 bg-base-100">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
+        <Link href="/" className="font-display text-3xl font-semibold text-primary">CaterPro</Link>
+        <nav className="hidden gap-8 md:flex">{items}</nav>
+        <div className="flex items-center gap-4">{account}<button className="text-sm md:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button></div>
+      </div>
+      {open && <nav className="flex flex-col gap-4 px-5 pb-5 md:hidden">{items}</nav>}
     </header>
   );
 }

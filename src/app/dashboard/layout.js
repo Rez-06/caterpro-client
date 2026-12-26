@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 const menus = {
   customer: [["Overview", ""], ["Explore packages", "/packages"], ["My bookings", "/bookings"], ["Profile", "/profile"]],
   manager: [["Overview", ""], ["Packages", "/packages"], ["Requests", "/bookings"], ["Events", "/events"], ["Payments", "/payments"], ["Profile", "/profile"]],
-  admin: [["Profile", "/profile"]],
+  admin: [["Overview", ""], ["Managers", "/managers"], ["Customers", "/customers"], ["Packages", "/packages"], ["Categories", "/categories"], ["Bookings", "/bookings"], ["Transactions", "/transactions"], ["Profile", "/profile"]],
 };
 
 export default function Layout({ children }) {
@@ -35,4 +35,5 @@ export default function Layout({ children }) {
     </div>
   );
 }
+
 

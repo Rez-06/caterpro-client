@@ -1,1 +1,2 @@
-export default function Page() { return <h1 className="text-4xl">Dashboard</h1>; }
+import Bookings from "@/components/Bookings";
+export default function Page() { return <Bookings overview />; }

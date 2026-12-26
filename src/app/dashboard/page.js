@@ -18,7 +18,7 @@ export default function Dashboard() {
 
   return (
     <section className="shell py-16">
-      <div className="glass rounded-3xl p-8">
+      <div className="border border-base-300 bg-base-200 p-8">
         {error ? <p role="alert">{error}</p> : !me ? <span className="loading loading-spinner" /> : (
           <><h1 className="text-3xl font-semibold">Hello, {me.name}</h1><p className="mt-2">Your role: {me.role}</p></>
         )}
@@ -26,3 +26,4 @@ export default function Dashboard() {
     </section>
   );
 }
+

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import Button from "./ui/Button";
 import { authClient } from "@/lib/client";
 
 export default function AuthForm({ register }) {
@@ -19,11 +20,11 @@ export default function AuthForm({ register }) {
     window.location.assign("/dashboard");
   }
   const field = (name, label, type = "text", extra = {}) => (
-    <input name={name} type={type} placeholder={label} aria-label={label} required className="input w-full rounded-xl" {...extra} />
+    <input name={name} type={type} placeholder={label} aria-label={label} required className="input w-full " {...extra} />
   );
   return (
     <section className="shell py-16">
-      <div className="glass mx-auto max-w-md rounded-3xl p-8">
+      <div className="mx-auto max-w-md border border-base-300 bg-base-200 p-8">
         <h1 className="text-3xl font-semibold">{register ? "Create account" : "Welcome back"}</h1>
         <form onSubmit={submit} className="mt-6 space-y-3">
           {register && field("name", "Full name")}
@@ -31,11 +32,12 @@ export default function AuthForm({ register }) {
           {field("password", "Password (8+ characters)", "password", { minLength: 8 })}
           {register && field("phone", "Phone number", "tel")}
           {register && field("image", "Profile image URL (optional)", "url", { required: false })}
-          <button disabled={busy} className="btn btn-primary w-full rounded-full">{busy ? "Please wait..." : register ? "Register" : "Login"}</button>
+          <Button type="submit" disabled={busy} className="w-full">{busy ? "Please wait..." : register ? "Register" : "Login"}</Button>
         </form>
-        <button onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" })} className="btn mt-3 w-full rounded-full">Continue with Google</button>
+        <Button variant="secondary" onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" })} className="mt-3 w-full">Continue with Google</Button>
         <p className="mt-5 text-sm">{register ? "Have an account? " : "New here? "}<Link className="text-primary" href={register ? "/login" : "/register"}>{register ? "Login" : "Register"}</Link></p>
       </div>
     </section>
   );
 }
+

@@ -1,33 +1,36 @@
 "use client";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
-import PackageCard from "./PackageCard";
+import { samplePackages } from "@/data/catering";
+import Button from "./ui/Button";
+
+function Card({ p }) {
+  const menu = useRef(null);
+  return (
+    <article className="flex flex-col rounded-sm border border-base-content/20 bg-base-200 p-6">
+      {p.isSampleData && <p className="text-xs text-muted">Sample menu</p>}
+      <h3 className="font-display text-3xl font-semibold">{p.name}</h3>
+      <p className="mt-2 text-sm tabular-nums text-muted">{p.minGuests}{p.maxGuests ? ` to ${p.maxGuests}` : " or more"} guests</p>
+      <ul className="my-5 border-y border-accent/50 py-4 text-sm">{p.menu.slice(0, 3).map((m) => <li key={m.name}>{m.name}</li>)}</ul>
+      <p className="mb-5 mt-auto tabular-nums">BDT {p.price} per head</p>
+      <Button variant="secondary" onClick={() => menu.current.showModal()}>View menu</Button>
+      <dialog ref={menu} aria-label={`${p.name} menu`} className="m-auto w-[min(90vw,26rem)] border border-accent bg-base-100 p-8 backdrop:bg-black/60">
+        <h3 className="font-display text-2xl">{p.name}</h3>
+        <ul className="my-4">{p.menu.map((m) => <li key={m.name}>{m.name}</li>)}</ul>
+        <form method="dialog"><Button type="submit">Close</Button></form>
+      </dialog>
+    </article>
+  );
+}
 
 export default function Featured() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    Promise.all([api("/packages?limit=3"), api("/categories")])
-      .then(([p, categories]) => setData({ items: p.items, categories }))
-      .catch((e) => setError(e.message));
-  }, []);
-  if (error) return <p role="alert" className="shell py-16">{error}</p>;
-  if (!data) return <div className="shell py-16"><div className="skeleton h-80 w-full rounded-3xl" /></div>;
+  const [items, setItems] = useState(null);
+  useEffect(() => { api("/packages?limit=3").then((r) => setItems(r.items.length ? r.items : samplePackages)).catch(() => setItems(samplePackages)); }, []);
   return (
-    <section className="shell py-16">
-      <h2 className="text-4xl font-semibold">Featured packages</h2>
-      {data.items.length === 0 && <p className="mt-4">No packages yet. Please check back soon.</p>}
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {data.items.map((p) => <PackageCard key={p._id} item={p} category={data.categories.find((c) => c._id === p.categoryId)?.name} />)}
-      </div>
-      <Link href="/packages" className="btn mt-8 rounded-full">See all packages</Link>
-      <h2 className="mt-20 text-4xl font-semibold">Popular categories</h2>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-5">
-        {data.categories.map((c) => (
-          <Link key={c._id} href={`/packages?category=${c._id}`} className="glass rounded-3xl p-5 font-semibold">{c.name}</Link>
-        ))}
-      </div>
+    <section className="mx-auto max-w-6xl px-5 py-20">
+      <h2 className="mb-8 text-4xl">Featured packages</h2>
+      <div className="grid gap-6 md:grid-cols-3">{items ? items.map((p) => <Card key={p._id} p={p} />) : [1, 2, 3].map((n) => <div key={n} className="h-96 animate-pulse bg-base-200" />)}</div>
+      <Button variant="link" href="/packages" className="mt-8">See all packages</Button>
     </section>
   );
 }

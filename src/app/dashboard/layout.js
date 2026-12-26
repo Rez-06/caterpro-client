@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 
 const menus = {
   customer: [["Overview", ""], ["Explore packages", "/packages"], ["My bookings", "/bookings"], ["Profile", "/profile"]],
-  manager: [["Profile", "/profile"]],
+  manager: [["Overview", ""], ["Packages", "/packages"], ["Requests", "/bookings"], ["Events", "/events"], ["Payments", "/payments"], ["Profile", "/profile"]],
   admin: [["Profile", "/profile"]],
 };
 
@@ -35,3 +35,4 @@ export default function Layout({ children }) {
     </div>
   );
 }
+

@@ -38,7 +38,7 @@ export default function PackageBrowser({ category }) {
         </select>
       </div>
       <div className="my-6 flex items-center justify-between text-sm">
-        <p>{data ? `${data.total} packages` : "Loading..."}</p>
+        <p>{data ? `${data.total} packages` : error ? "" : "Loading..."}</p>
         <Button variant="link" onClick={() => { setF(empty); setPage(1); }}>Clear filters</Button>
       </div>
       {error && <p role="alert">{error}</p>}
@@ -67,3 +67,4 @@ export default function PackageBrowser({ category }) {
     </section>
   );
 }
+

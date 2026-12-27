@@ -1,10 +1,11 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useLoad } from "@/lib/useLoad";
 import { Stats, Bars } from "@/components/Charts";
 
 export default function Page() {
   const [s] = useLoad("/stats");
-  if (!s) return <p>Loading...</p>;
+  if (!s) return <PageLoader />;
   const count = (k) => s.statuses.find((x) => x._id === k)?.count || 0;
   return (
     <>
@@ -17,3 +18,4 @@ export default function Page() {
     </>
   );
 }
+

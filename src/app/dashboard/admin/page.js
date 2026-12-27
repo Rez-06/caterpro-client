@@ -1,11 +1,12 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useLoad } from "@/lib/useLoad";
 import { Stats, Bars } from "@/components/Charts";
 
 export default function Page() {
   const [s] = useLoad("/stats");
   const [managers] = useLoad("/users?role=manager");
-  if (!s || !managers) return <p>Loading...</p>;
+  if (!s || !managers) return <PageLoader />;
   return (
     <>
       <h1 className="text-4xl">Platform overview</h1>
@@ -18,3 +19,4 @@ export default function Page() {
     </>
   );
 }
+

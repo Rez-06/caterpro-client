@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
@@ -11,7 +12,7 @@ export default function Page() {
   const [rows, reload] = useLoad("/bookings");
   const [managers] = useLoad("/users?role=manager");
   const [f, setF] = useState({ name: "", manager: "", date: "", payment: "", status: "" });
-  if (!rows || !managers) return <p>Loading...</p>;
+  if (!rows || !managers) return <PageLoader />;
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const select = (k, label, options) => <select className={box} aria-label={label} value={f[k]} onChange={set(k)}><option value="">{label}</option>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>;
   const list = rows.filter((b) => b.customerName.toLowerCase().includes(f.name.toLowerCase()) && (!f.manager || b.managerId === f.manager) &&
@@ -42,3 +43,4 @@ export default function Page() {
     </>
   );
 }
+

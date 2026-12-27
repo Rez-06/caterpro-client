@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { use, useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
@@ -28,7 +29,7 @@ export default function Page({ params }) {
     } catch (e) { toast.error(e.message); }
     setBusy(false); setAsking(false);
   }
-  if (!b) return <p>Loading...</p>;
+  if (!b) return <PageLoader />;
   return (
     <div className="max-w-2xl">
       <h1 className="text-4xl">{b.package.name}</h1>
@@ -57,3 +58,4 @@ export default function Page({ params }) {
     </div>
   );
 }
+

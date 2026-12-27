@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
@@ -14,7 +15,7 @@ export default function Bookings({ overview }) {
     api("/transactions").then(setHistory).catch(() => {});
   }, []);
   if (error) return <p role="alert">{error}</p>;
-  if (!rows) return <p>Loading...</p>;
+  if (!rows) return <PageLoader />;
   const count = (s) => rows.filter((b) => b.status === s).length;
   const paid = rows.filter((b) => b.paymentStatus === "Paid").reduce((n, b) => n + b.total, 0);
   const cards = [["Total bookings", rows.length], ["Pending", count("Pending")], ["Confirmed", count("Confirmed")], ["Completed", count("Completed")], ["Paid (BDT)", paid]];
@@ -40,3 +41,4 @@ export default function Bookings({ overview }) {
     </>
   );
 }
+

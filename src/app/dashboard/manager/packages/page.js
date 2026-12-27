@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
@@ -14,7 +15,7 @@ export default function Page() {
   const [cats] = useLoad("/categories");
   const [f, setF] = useState(null);
   const [remove, setRemove] = useState("");
-  if (!list || !cats) return <p>Loading...</p>;
+  if (!list || !cats) return <PageLoader />;
   const set = (k, v) => setF({ ...f, [k]: v });
   const setDish = (i, k, v) => set("menu", f.menu.map((m, n) => (n === i ? { ...m, [k]: v } : m)));
   async function run(path, method, body) {
@@ -62,3 +63,4 @@ export default function Page() {
     </>
   );
 }
+

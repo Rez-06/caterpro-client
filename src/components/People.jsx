@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
@@ -19,7 +20,7 @@ export default function People({ role }) {
       <h1 className="mb-4 text-4xl capitalize">{role}s</h1>
       {role === "manager" && <p className="mb-3 text-sm">To add a manager, open Customers and choose Make manager.</p>}
       <input aria-label="Search by name or email" placeholder="Search by name or email" value={search} onChange={(e) => setSearch(e.target.value)} className="mb-4 w-full max-w-sm border border-base-content/30 p-2" />
-      {!rows ? <p>Loading...</p> : rows.length === 0 ? <p>No one found.</p> : rows.map((u) => (
+      {!rows ? <PageLoader /> : rows.length === 0 ? <p>No one found.</p> : rows.map((u) => (
         <div key={u._id} className="border-b border-base-300 py-4 text-sm">
           <p className="font-medium">{u.name} {u.active === false && "(deactivated)"}</p><p className="mb-2 text-muted">{u.email}</p>
           <div className="flex flex-wrap gap-2">
@@ -37,3 +38,4 @@ export default function People({ role }) {
     </>
   );
 }
+

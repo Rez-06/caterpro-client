@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -16,7 +17,7 @@ export default function Page({ params }) {
   const [busy, setBusy] = useState(false);
   useEffect(() => { api(`/packages/${id}`).then(setP).catch((e) => toast.error(e.message)); }, [id]);
   useEffect(() => { if (!isPending && !data) router.replace("/login"); }, [isPending, data, router]);
-  if (!p || !data) return <p className="p-20 text-center">Loading...</p>;
+  if (!p || !data) return <PageLoader />;
   if ((data.user.role || "customer") !== "customer") return <p className="p-20 text-center">Only customer accounts can book.</p>;
   async function submit(e) {
     e.preventDefault();
@@ -41,3 +42,4 @@ export default function Page({ params }) {
     </form>
   );
 }
+

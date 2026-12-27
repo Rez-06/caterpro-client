@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
@@ -10,7 +11,7 @@ const business = { businessName: "Business name", businessDescription: "Business
 export default function Profile() {
   const [me, setMe] = useState(null);
   useEffect(() => { api("/me").then(setMe).catch((e) => toast.error(e.message)); }, []);
-  if (!me) return <p>Loading...</p>;
+  if (!me) return <PageLoader />;
   async function save(e) {
     e.preventDefault();
     try {
@@ -31,3 +32,4 @@ export default function Profile() {
     </form>
   );
 }
+

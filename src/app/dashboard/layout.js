@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -16,7 +17,7 @@ export default function Layout({ children }) {
   const router = useRouter();
   const path = usePathname();
   useEffect(() => { if (!isPending && !data) router.replace("/login"); }, [isPending, data, router]);
-  if (isPending || !data) return <p className="p-20 text-center">Loading...</p>;
+  if (isPending || !data) return <PageLoader />;
   const role = data.user.role || "customer";
   const area = path.split("/")[2];
   if (area && area !== role) return <div className="p-20 text-center"><h1 className="mb-6 text-4xl">You don't have access to this page</h1><Button href="/">Return home</Button></div>;
@@ -35,5 +36,6 @@ export default function Layout({ children }) {
     </div>
   );
 }
+
 
 

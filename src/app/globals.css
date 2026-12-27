@@ -8,3 +8,10 @@
 }
 @theme inline { --font-sans: var(--font-jakarta); --font-display: var(--font-cormorant); --color-muted: #5C534C; }
 h1, h2 { font-family: var(--font-cormorant); font-weight: 600; letter-spacing: -0.02em; }
+
+button:not(:disabled), summary { cursor: pointer; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes glow { 50% { opacity: 0.35; } }
+.steam { animation: steam 1.8s ease-in-out infinite; }
+.glow { animation: glow 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .steam, .glow { animation: none; } }

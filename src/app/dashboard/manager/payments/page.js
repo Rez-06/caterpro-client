@@ -1,11 +1,12 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { useLoad } from "@/lib/useLoad";
 import { Stats } from "@/components/Charts";
 
 export default function Page() {
   const [rows] = useLoad("/transactions");
   const [s] = useLoad("/stats");
-  if (!rows || !s) return <p>Loading...</p>;
+  if (!rows || !s) return <PageLoader />;
   return (
     <>
       <h1 className="text-4xl">Payments</h1>
@@ -23,3 +24,4 @@ export default function Page() {
     </>
   );
 }
+

@@ -17,7 +17,7 @@ export default function Navbar() {
         {data.user.image ? <img src={data.user.image} alt="" className="h-9 w-9 object-cover" /> : <span className="grid h-9 w-9 place-items-center border border-accent font-display text-xl">{data.user.name[0]}</span>}
       </summary>
       <div className="dropdown-content mt-3 flex w-40 flex-col gap-3 border border-base-300 bg-base-100 p-4 text-sm">
-        <Link href="/dashboard">Dashboard</Link><button className="text-left" onClick={logout}>Logout</button>
+        <Link href="/dashboard">Dashboard</Link><button className="cursor-pointer text-left transition-colors hover:font-medium hover:text-red-700" onClick={logout}>Logout</button>
       </div>
     </details>
   ) : (<><Link href="/login" className="text-sm">Login</Link><Button href="/register">Register</Button></>);
@@ -32,3 +32,4 @@ export default function Navbar() {
     </header>
   );
 }
+

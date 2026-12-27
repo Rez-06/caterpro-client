@@ -1,4 +1,5 @@
 "use client";
+import PageLoader from "@/components/PageLoader";
 import { use, useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import Button from "@/components/ui/Button";
@@ -9,7 +10,7 @@ export default function Page({ params }) {
   const [error, setError] = useState("");
   useEffect(() => { api(`/packages/${id}`).then(setP).catch((e) => setError(e.message)); }, [id]);
   if (error) return <div className="p-20 text-center"><p role="alert" className="mb-6">{error}</p><Button href="/packages">Back to packages</Button></div>;
-  if (!p) return <p className="p-20 text-center">Loading...</p>;
+  if (!p) return <PageLoader />;
   return (
     <section className="mx-auto max-w-6xl px-5 py-16">
       <img src={p.image} alt={p.name} className="h-80 w-full object-cover" />
@@ -32,3 +33,4 @@ export default function Page({ params }) {
     </section>
   );
 }
+

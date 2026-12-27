@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import Button from "./ui/Button";
+import CardLoader from "./CardLoader";
 import PackageCard from "./PackageCard";
 
 const empty = { search: "", category: "", min: "", max: "", sort: "" };
@@ -45,7 +46,7 @@ export default function PackageBrowser({ category }) {
       {error && <p role="alert">{error}</p>}
       {data && data.total === 0 && <p>Nothing matches these filters.</p>}
       <div className="grid gap-6 md:grid-cols-3">
-        {data?.items.map((p) => (
+        {!data && !error && <CardLoader />}{data?.items.map((p) => (
           <PackageCard key={p._id} p={p} category={cats.find((c) => c._id === p.categoryId)?.name}><Button href={`/packages/${p._id}`}>View details</Button></PackageCard>
         ))}
       </div>
@@ -59,5 +60,6 @@ export default function PackageBrowser({ category }) {
     </section>
   );
 }
+
 
 

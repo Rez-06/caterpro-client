@@ -1,4 +1,5 @@
 "use client";
+import BookingCard from "@/components/BookingCard";
 import PageLoader from "@/components/PageLoader";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -33,14 +34,15 @@ export default function Page() {
         {select("status", "Any status", ["Pending", "Confirmed", "Preparation", "In Progress", "Completed", "Rejected", "Cancelled"].map((v) => [v, v]))}
       </div>
       {list.length === 0 && <p>No bookings match.</p>}
+      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
       {list.map((b) => (
-        <details key={b._id} className="border-b border-base-300 py-3 text-sm">
-          <summary>{b.customerName}, {b.package.name}, {b.status}, payment {b.paymentStatus}</summary>
-          <p>{new Date(b.eventDate).toLocaleDateString()}, {b.location}, {b.guests} guests, BDT {b.total}. {b.notes}</p>
+        <BookingCard key={b._id} b={b}>
+          <p className="w-full text-sm">Customer: {b.customerName}. {b.notes}</p>
           {b.paymentStatus !== "Paid" && b.status !== "Cancelled" && <Button variant="secondary" onClick={() => cancel(b._id)}>Cancel booking</Button>}
-        </details>
-      ))}
+        </BookingCard>))}
+      </div>
     </>
   );
 }
+
 

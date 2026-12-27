@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { api } from "@/lib/client";
 import { useLoad } from "@/lib/useLoad";
 import Button from "@/components/ui/Button";
+import ImageField from "@/components/ImageField";
 
 const box = "w-full border border-base-content/30 p-2 text-sm";
 const dish = { name: "", description: "", category: "Main Course", image: "" };
@@ -29,7 +30,7 @@ export default function Page() {
   if (f) return (
     <form onSubmit={save} className="max-w-2xl space-y-3">
       <h1 className="text-4xl">{f._id ? "Edit package" : "New package"}</h1>
-      {input("name", "Package name")}{input("description", "Description")}{input("image", "Image URL", "url")}{input("price", "Price per head", "number")}{input("minGuests", "Minimum guests", "number")}
+      {input("name", "Package name")}{input("description", "Description")}<ImageField label="Package image" required value={f.image} onChange={(v) => set("image", v)} />{input("price", "Price per head", "number")}{input("minGuests", "Minimum guests", "number")}
       <select className={box} required aria-label="Category" value={f.categoryId} onChange={(e) => set("categoryId", e.target.value)}><option value="">Choose a category</option>{cats.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}</select>
       <textarea className={box} aria-label="Additional information" placeholder="Additional information" value={f.info} onChange={(e) => set("info", e.target.value)} />
       <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.available} onChange={(e) => set("available", e.target.checked)} /> Available to customers</label>
@@ -38,7 +39,7 @@ export default function Page() {
         <fieldset key={i} className="space-y-2 border border-base-300 p-3">
           <input className={box} required placeholder="Item name" aria-label="Item name" value={m.name} onChange={(e) => setDish(i, "name", e.target.value)} />
           <input className={box} required placeholder="Short description" aria-label="Short description" value={m.description} onChange={(e) => setDish(i, "description", e.target.value)} />
-          <input className={box} type="url" placeholder="Image URL (optional)" aria-label="Item image" value={m.image} onChange={(e) => setDish(i, "image", e.target.value)} />
+          <ImageField label="Item image (optional)" value={m.image} onChange={(v) => setDish(i, "image", v)} />
           <select className={box} aria-label="Food category" value={m.category} onChange={(e) => setDish(i, "category", e.target.value)}>{["Appetizer", "Main Course", "Dessert", "Beverage"].map((c) => <option key={c}>{c}</option>)}</select>
           {f.menu.length > 1 && <Button variant="link" onClick={() => set("menu", f.menu.filter((_, n) => n !== i))}>Remove item</Button>}
         </fieldset>
@@ -63,4 +64,5 @@ export default function Page() {
     </>
   );
 }
+
 

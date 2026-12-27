@@ -16,7 +16,7 @@ export default function Chat() {
     const next = [...messages, { role: "user", content: text }];
     setMessages(next); setText(""); setBusy(true); setError("");
     try {
-      const { reply } = await api("/ai/chat", { method: "POST", body: JSON.stringify({ messages: next }) });
+      const { reply } = await api("/ai/chat", { method: "POST", timeout: 60000, body: JSON.stringify({ messages: next }) });
       setMessages([...next, { role: "assistant", content: reply }]);
     } catch (err) { setError(err.message); }
     setBusy(false);
@@ -44,3 +44,4 @@ export default function Chat() {
     </div>
   );
 }
+

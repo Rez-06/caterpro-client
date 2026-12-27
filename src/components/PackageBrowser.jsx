@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import Button from "./ui/Button";
+import PackageCard from "./PackageCard";
 
 const empty = { search: "", category: "", min: "", max: "", sort: "" };
 const box = "h-11 w-full border border-base-content/30 bg-base-100 px-3 text-sm";
@@ -45,16 +46,7 @@ export default function PackageBrowser({ category }) {
       {data && data.total === 0 && <p>Nothing matches these filters.</p>}
       <div className="grid gap-6 md:grid-cols-3">
         {data?.items.map((p) => (
-          <article key={p._id} className="flex flex-col border border-base-content/20 bg-base-200">
-            <img src={p.image} alt={p.name} className="h-52 w-full object-cover" />
-            <div className="flex flex-1 flex-col p-5">
-              <h2 className="text-3xl">{p.name}</h2>
-              <p className="line-clamp-2 text-sm text-muted">{p.description}</p>
-              <p className="mt-3 text-sm">{cats.find((c) => c._id === p.categoryId)?.name}</p>
-              <p className="mb-4 mt-auto pt-3 tabular-nums">BDT {p.price} per head, min {p.minGuests}</p>
-              <Button href={`/packages/${p._id}`}>View details</Button>
-            </div>
-          </article>
+          <PackageCard key={p._id} p={p} category={cats.find((c) => c._id === p.categoryId)?.name}><Button href={`/packages/${p._id}`}>View details</Button></PackageCard>
         ))}
       </div>
       {data?.pages > 1 && (
@@ -67,4 +59,5 @@ export default function PackageBrowser({ category }) {
     </section>
   );
 }
+
 

@@ -12,7 +12,7 @@ export const metadata = { title: "CaterPro", description: "Banquet and event cat
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="royal" className={`${serif.variable} ${sans.variable}`}>
+    <html suppressHydrationWarning lang="en" data-theme="royal" className={`${serif.variable} ${sans.variable}`}>
       <body className="font-sans">
         <Motion><Navbar /><main className="min-h-screen">{children}</main><Footer /><Chat /></Motion>
         <Toaster />
@@ -20,4 +20,5 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
 

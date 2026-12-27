@@ -43,7 +43,7 @@ export default function Page({ params }) {
       <h2 className="mb-2 mt-8 text-2xl">Menu</h2>
       <ul>{b.package.menu.map((m, i) => <li key={i} className="border-b border-base-300 py-2 text-sm">{m.name}</li>)}</ul>
       <div className="mt-8 flex gap-3">
-        {b.status === "Completed" && b.paymentStatus !== "Paid" && <Button disabled={busy} onClick={() => send(`/payments/${id}/checkout`, "POST", {})}>Pay BDT {b.total}</Button>}
+        {b.status === "Completed" && b.paymentStatus === "Pending" && <Button disabled={busy} onClick={() => send(`/payments/${id}/checkout`, "POST", {})}>Pay BDT {b.total}</Button>}
         {b.status === "Pending" && !asking && <Button variant="secondary" onClick={() => setAsking(true)}>Cancel booking</Button>}
         {asking && <><Button disabled={busy} onClick={() => send(`/bookings/${id}/status`, "PATCH", { status: "Cancelled" }, "Booking cancelled")}>Yes, cancel it</Button><Button variant="secondary" onClick={() => setAsking(false)}>Keep it</Button></>}
       </div>
@@ -58,4 +58,5 @@ export default function Page({ params }) {
     </div>
   );
 }
+
 

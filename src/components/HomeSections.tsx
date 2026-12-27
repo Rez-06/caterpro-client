@@ -2,11 +2,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { api } from "@/lib/client";
-import { categories } from "@/data/catering";
+import Categories from "./Categories";
 import Button from "./ui/Button";
 
 const steps = [["Choose", "Compare menus and prices."], ["Request", "Send date, venue and guest count."], ["Confirm", "The manager accepts your booking."], ["Celebrate", "Pay once the event is complete."]];
-const reasons = [["Authorized partners", "Only an admin can grant manager access."], ["Clear pricing", "The server multiplies the listed price by your guest count."], ["A fixed record", "Each booking keeps its menu and price."], ["Protected payment", "Checkout opens only after the event is completed."]];
+const reasons = [["Flexible catering packages", "Choose the menu and guest count that suit your event."], ["Authorized partners", "Only an admin can grant manager access."], ["Clear pricing", "The server multiplies the listed price by your guest count."], ["A fixed record", "Each booking keeps its menu and price."], ["Protected payment", "Checkout opens only after the event is completed."]];
 const fade = { initial: { y: 8 }, whileInView: { y: 0 }, viewport: { once: true, amount: "some" as const } };
 
 export default function HomeSections() {
@@ -14,14 +14,7 @@ export default function HomeSections() {
   useEffect(() => { api("/reviews").then(setReviews).catch(() => {}); }, []);
   return (
     <div className="mx-auto max-w-6xl space-y-24 px-5 pb-24">
-      <motion.section {...fade}>
-        <h2 className="mb-8 text-4xl">Popular categories</h2>
-        <div className="grid gap-4 md:grid-cols-3">{categories.map((c, i) => (
-          <div key={c.name} className={`group relative h-64 overflow-hidden bg-primary ${i === 0 || i === 3 ? "md:col-span-2" : ""}`}>
-            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `linear-gradient(transparent, rgb(24 6 10 / .85)), url(${c.image})` }} />
-            <h3 className="absolute bottom-5 left-5 font-display text-3xl text-base-100">{c.name}</h3>
-          </div>))}</div>
-      </motion.section>
+      <Categories />
       <motion.section {...fade}>
         <h2 className="mb-8 text-4xl">How CaterPro works</h2>
         <ol className="grid border-t border-accent md:grid-cols-4">{steps.map(([t, d], i) => <li key={t} className="py-6 pr-6"><span className="text-sm tabular-nums text-accent">0{i + 1}</span><p className="mt-2 font-medium">{t}</p><p className="text-sm text-muted">{d}</p></li>)}</ol>
@@ -35,4 +28,7 @@ export default function HomeSections() {
     </div>
   );
 }
+
+
+
 

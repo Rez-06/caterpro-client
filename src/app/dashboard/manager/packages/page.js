@@ -25,12 +25,12 @@ export default function Page() {
       toast.success("Done"); setF(null); setRemove(""); reload();
     } catch (e) { toast.error(e.message); }
   }
-  const save = (e) => { e.preventDefault(); run(f._id ? `/manage/packages/${f._id}` : "/manage/packages", f._id ? "PUT" : "POST", { ...f, price: Number(f.price), minGuests: Number(f.minGuests) }); };
+  const save = (e) => { e.preventDefault(); run(f._id ? `/manage/packages/${f._id}` : "/manage/packages", f._id ? "PUT" : "POST", { ...f, gallery: (f.gallery || []).filter(Boolean), price: Number(f.price), minGuests: Number(f.minGuests) }); };
   const input = (k, label, type = "text") => <input className={box} type={type} required min="1" aria-label={label} placeholder={label} value={f[k]} onChange={(e) => set(k, e.target.value)} />;
   if (f) return (
     <form onSubmit={save} className="max-w-2xl space-y-3">
       <h1 className="text-4xl">{f._id ? "Edit package" : "New package"}</h1>
-      {input("name", "Package name")}{input("description", "Description")}<ImageField label="Package image" required value={f.image} onChange={(v) => set("image", v)} />{input("price", "Price per head", "number")}{input("minGuests", "Minimum guests", "number")}
+      {input("name", "Package name")}{input("description", "Description")}<ImageField label="Package image" required value={f.image} onChange={(v) => set("image", v)} />{[0, 1].map((i) => <ImageField key={i} label={`Extra photo ${i + 1} (optional)`} value={f.gallery?.[i] || ""} onChange={(v) => { const g = [...(f.gallery || ["", ""])]; g[i] = v; set("gallery", g); }} />)}{input("price", "Price per head", "number")}{input("minGuests", "Minimum guests", "number")}
       <select className={box} required aria-label="Category" value={f.categoryId} onChange={(e) => set("categoryId", e.target.value)}><option value="">Choose a category</option>{cats.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}</select>
       <textarea className={box} aria-label="Additional information" placeholder="Additional information" value={f.info} onChange={(e) => set("info", e.target.value)} />
       <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.available} onChange={(e) => set("available", e.target.checked)} /> Available to customers</label>
@@ -64,5 +64,7 @@ export default function Page() {
     </>
   );
 }
+
+
 
 

@@ -14,7 +14,7 @@ export default function Page({ params }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-16">
       <img src={p.image} alt={p.name} className="h-80 w-full object-cover" />
-      <h1 className="mt-8 text-5xl">{p.name}</h1>
+      {p.gallery?.length > 0 && <div className="mt-3 grid grid-cols-3 gap-3">{p.gallery.map((g) => <img key={g} src={g} alt={p.name} className="h-32 w-full object-cover" />)}</div>}<p className="mt-8 text-sm text-muted">{p.categoryName}</p><h1 className="text-5xl">{p.name}</h1>
       <p className="mt-3 text-muted">{p.description}</p>
       <p className="my-5 tabular-nums">BDT {p.price} per head, minimum {p.minGuests} guests</p>
       <Button href={`/packages/${id}/book`}>Book this package</Button>
@@ -33,4 +33,5 @@ export default function Page({ params }) {
     </section>
   );
 }
+
 
